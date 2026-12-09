@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Робочий аркуш: Профілактика захворювань та імунітет (7 клас)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #fffbeb 0%, #e0f2fe 50%, #f0fdf4 100%);
+    --card-bg: #ffffff;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --secondary: #f59e0b;
+    --accent-pink: #ec4899;
+    --accent-purple: #8b5cf6;
+    --accent-teal: #14b8a6;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-light: #cbd5e1;
+    --success-bg: #dcfce7;
+    --success-border: #16a34a;
+    --success-text: #14532d;
+    --error-bg: #fee2e2;
+    --error-border: #dc2626;
+    --error-text: #7f1d1d;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* Header */
+  .header-card {
+    background: linear-gradient(120deg, #0284c7 0%, #0ea5e9 55%, #10b981 100%);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 28px 28px 24px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .badge {
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .header-card h1 {
+    margin: 0 0 10px;
+    font-size: 1.65rem;
+    line-height: 1.25;
+    font-weight: 800;
+  }
+
+  .header-sub {
+    margin: 0;
+    font-size: 0.98rem;
+    opacity: 0.96;
+  }
+
+  /* Registration & Progress */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 720px) {
+    .meta-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .panel-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid #e2e8f0;
+  }
+
+  .reg-card {
+    border-color: #bae6fd;
+  }
+
+  .reg-card.warning-flash {
+    border-color: var(--error-border);
+    background-color: #fff5f5;
+  }
+
+  .panel-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .reg-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 480px) {
+    .reg-fields {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-muted);
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    font-size: 0.98rem;
+    color: var(--text-main);
+    transition: border-color 0.2s;
+  }
+
+  .input-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .reg-error-msg {
+    color: var(--error-text);
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-top: 8px;
+    display: none;
+  }
+
+  .progress-card {
+    border-color: #fde68a;
+    background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .progress-text {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #b45309;
+    margin-bottom: 10px;
+  }
+
+  .progress-bar-wrap {
+    width: 100%;
+    height: 14px;
+    background: #fef3c7;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #fcd34d;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f59e0b 0%, #10b981 100%);
+    transition: width 0.35s ease;
+  }
+
+  .instruction-banner {
+    background: #ffffff;
+    border-left: 6px solid var(--secondary);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    font-size: 0.96rem;
+  }
+
+  /* Task Cards */
+  .task-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-md);
+    border-top: 6px solid var(--primary);
+    transition: border-color 0.3s;
+  }
+
+  .task-card[data-accent="1"] { border-top-color: #0284c7; }
+  .task-card[data-accent="2"] { border-top-color: #10b981; }
+  .task-card[data-accent="3"] { border-top-color: #f59e0b; }
+  .task-card[data-accent="4"] { border-top-color: #8b5cf6; }
+  .task-card[data-accent="5"] { border-top-color: #ec4899; }
+  .task-card[data-accent="6"] { border-top-color: #14b8a6; }
+  .task-card[data-accent="7"] { border-top-color: #f97316; }
+
+  .task-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .task-num {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .task-type-tag {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .task-status-badge {
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+  }
+
+  .task-status-badge.done {
+    background: var(--success-bg);
+    color: var(--success-text);
+  }
+
+  .task-desc {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+  }
+
+  /* Animations & States */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  .shake {
+    animation: shake 0.4s ease-in-out;
+  }
+
+  .state-correct {
+    background-color: var(--success-bg) !important;
+    border-color: var(--success-border) !important;
+    color: var(--success-text) !important;
+    cursor: default !important;
+  }
+
+  .state-wrong {
+    background-color: var(--error-bg) !important;
+    border-color: var(--error-border) !important;
+    color: var(--error-text) !important;
+  }
+
+  /* Format 01: Matching */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 680px) {
+    .match-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .drag-item {
+    background: #f0f9ff;
+    border: 2px solid #38bdf8;
+    color: #0c4a6e;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .drag-item:active {
+    cursor: grabbing;
+  }
+
+  .drag-item.dragging-source {
+    opacity: 0.45;
+  }
+
+  .drag-item.locked {
+    opacity: 0.4;
+    pointer-events: none;
+    text-decoration: line-through;
+  }
+
+  .drop-zone-row {
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    min-height: 58px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .drop-zone-row.drag-over {
+    background: #e0f2fe;
+    border-color: #0284c7;
+    border-style: solid;
+  }
+
+  .matched-pill {
+    display: inline-block;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    align-self: flex-start;
+  }
+
+  /* Format 04: Image Labeling */
+  .img-label-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 680px) {
+    .img-label-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .img-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .img-card-item {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .svg-box {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 2px solid #bae6fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .img-drop-slot {
+    flex: 1;
+    min-height: 48px;
+    border: 2px dashed #94a3b8;
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    text-align: center;
+  }
+
+  .img-drop-slot.drag-over {
+    background: #ecfdf5;
+    border-color: #10b981;
+    border-style: solid;
+  }
+
+  /* Format 02: Fill in blanks with word bank */
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #fffbeb;
+    border: 2px solid #fcd34d;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+  }
+
+  .bank-chip {
+    background: #f59e0b;
+    color: #ffffff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    box-shadow: 0 2px 5px rgba(245, 158, 11, 0.3);
+  }
+
+  .bank-chip.used {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .cloze-text {
+    font-size: 1.04rem;
+    line-height: 2.1;
+    background: #f8fafc;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid #e2e8f0;
+  }
+
+  .blank-drop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 145px;
+    height: 36px;
+    vertical-align: middle;
+    border: 2px dashed #0284c7;
+    background: #ffffff;
+    border-radius: var(--radius-sm);
+    padding: 0 10px;
+    margin: 0 4px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #0369a1;
+  }
+
+  .blank-drop.drag-over {
+    background: #e0f2fe;
+    border-style: solid;
+  }
+
+  /* Format 09: Categorization */
+  .cat-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+    background: #f3e8ff;
+    border: 2px solid #d8b4fe;
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    min-height: 62px;
+  }
+
+  .cat-chip {
+    background: #8b5cf6;
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.94rem;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .cat-chip.used {
+    display: none;
+  }
+
+  .cat-buckets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .cat-buckets {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cat-bucket {
+    border: 2px dashed #a855f7;
+    background: #faf5ff;
+    border-radius: var(--radius-md);
+    padding: 14px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cat-bucket.drag-over {
+    background: #f3e8ff;
+    border-style: solid;
+  }
+
+  .cat-bucket-title {
+    font-weight: 800;
+    color: #6b21a8;
+    font-size: 1rem;
+    border-bottom: 2px solid #e9d5ff;
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+  }
+
+  .cat-placed-item {
+    background: var(--success-bg);
+    border: 2px solid var(--success-border);
+    color: var(--success-text);
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  /* Format 05: Sequence */
+  .seq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .seq-item {
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    color: #0f172a;
+    border: 2px solid rgba(0,0,0,0.12);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.15s;
+  }
+
+  .seq-item[data-color="0"] { background: #fef08a; border-color: #eab308; }
+  .seq-item[data-color="1"] { background: #bae6fd; border-color: #0284c7; }
+  .seq-item[data-color="2"] { background: #fbcfe8; border-color: #db2777; }
+  .seq-item[data-color="3"] { background: #ddd6fe; border-color: #7c3aed; }
+  .seq-item[data-color="4"] { background: #fed7aa; border-color: #ea580c; }
+
+  .seq-handle {
+    font-size: 1.2rem;
+    opacity: 0.65;
+  }
+
+  /* Format 10: Find the Error */
+  .error-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .error-option-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    padding: 13px 16px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .error-option-btn:hover:not(:disabled) {
+    border-color: #14b8a6;
+    background: #f0fdfa;
+  }
+
+  /* Format 06: Multiple Choice */
+  .mcq-question {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    color: var(--text-main);
+  }
+
+  .mcq-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .mcq-options {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mcq-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    padding: 12px 15px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mcq-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f0f9ff;
+  }
+
+  /* Format 03: Open Cloze (No options) */
+  .open-cloze-input {
+    width: 175px;
+    padding: 5px 10px;
+    border: 2px solid #f97316;
+    border-radius: var(--radius-sm);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-main);
+    background: #ffffff;
+    margin: 0 4px;
+  }
+
+  .open-cloze-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.25);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s, opacity 0.2s, background-color 0.2s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-success {
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 1.08rem;
+    padding: 14px 28px;
+  }
+
+  .btn-success:hover {
+    background: #15803d;
+  }
+
+  .btn-secondary {
+    background: #334155;
+    color: #ffffff;
+  }
+
+  .btn-secondary:hover {
+    background: #1e293b;
+  }
+
+  .btn-amber {
+    background: #f59e0b;
+    color: #ffffff;
+  }
+
+  .btn-amber:hover {
+    background: #d97706;
+  }
+
+  .actions-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  /* Final Report */
+  .report-wrapper {
+    display: none;
+    width: 100%;
+    max-width: 680px;
+    margin: 24px auto 0;
+  }
+
+  .report-card {
+    background: #ffffff;
+    border: 3px solid #0284c7;
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: 0 12px 32px rgba(2, 132, 199, 0.16);
+  }
+
+  .report-header {
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .report-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .report-level-badge {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+
+  .level-high { background: #dcfce7; color: #14532d; }
+  .level-mid { background: #fef3c7; color: #92400e; }
+  .level-low { background: #fee2e2; color: #7f1d1d; }
+
+  .report-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 520px) {
+    .report-meta {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .report-score-box {
+    display: flex;
+    justify-content: space-around;
+    background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 100%);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .score-num {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .score-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .report-breakdown {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .report-breakdown li {
+    padding: 9px 14px;
+    background: #f8fafc;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid #0284c7;
+    font-size: 0.93rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .report-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  /* Touch floating ghost */
+  .touch-ghost {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.04);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- 1. Заголовок -->
+  <header class="header-card">
+    <div class="header-badges">
+      <span class="badge">📚 7 клас (12–13 років)</span>
+      <span class="badge">🛡️ Здоров’я, безпека та добробут</span>
+      <span class="badge">⏱️ 25–30 хв</span>
+      <span class="badge">📝 Режим: Тест</span>
+    </div>
+    <h1>Профілактика захворювань та імунітет</h1>
+    <p class="header-sub">Захисні реакції організму • Методи профілактики • Неінфекційні захворювання та громадське здоров’я • Користь від хвороби</p>
+  </header>
+
+  <!-- 2. Реєстрація учня + 4. Індикатор прогресу -->
+  <div class="meta-grid">
+    <section class="panel-card reg-card" id="regCard">
+      <h2 class="panel-title">👤 Дані учня / учениці</h2>
+      <div class="reg-fields">
+        <div class="input-group">
+          <label for="studentFirstName">Ім'я *</label>
+          <input type="text" id="studentFirstName" placeholder="Введи своє ім'я" autocomplete="given-name">
+        </div>
+        <div class="input-group">
+          <label for="studentLastName">Прізвище *</label>
+          <input type="text" id="studentLastName" placeholder="Введи своє прізвище" autocomplete="family-name">
+        </div>
+      </div>
+      <div class="reg-error-msg" id="regErrorMsg">⚠️ Будь ласка, введи ім'я та прізвище перед завершенням аркуша!</div>
+    </section>
+
+    <section class="panel-card progress-card">
+      <div class="progress-text" id="progressText">Виконано 0 з 7 завдань</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+      <p style="margin: 10px 0 0; font-size: 0.85rem; color: #78350f;">
+        У режимі <strong>Тесту</strong> у підсумок зараховується результат твоєї першої спроби.
+      </p>
+    </section>
+  </div>
+
+  <!-- 3. Коротка інструкція -->
+  <div class="instruction-banner">
+    <strong>Як працювати з аркушем:</strong> спочатку заповни ім'я та прізвище, а потім послідовно виконай 7 інтерактивних завдань (перетягування карток, заповнення пропусків, вибір відповідей). Наприкінці натисни кнопку <strong>«Завершити й сформувати звіт»</strong>, щоб побачити свій бал і завантажити результат.
+  </div>
+
+  <!-- 5. Блоки завдань -->
+
+  <!-- ЗАВДАННЯ 1: Формат 01 Встановлення відповідності -->
+  <section class="task-card" id="task1" data-accent="1">
+    <div class="task-header">
+      <span class="task-num">Завдання 1. Поняття та їхній зміст</span>
+      <span class="task-type-tag">Встановлення відповідності</span>
+      <span class="task-status-badge" id="status1">Виконано: 0 / 5</span>
+    </div>
+    <p class="task-desc">Перетягни кожен термін із лівої колонки на відповідне визначення праворуч.</p>
+    <div class="match-grid">
+      <div class="match-col" id="t1-sources"></div>
+      <div class="match-col" id="t1-targets"></div>
+    </div>
+  </section>
+
+  <!-- ЗАВДАННЯ 2: Формат 04 Підпис зображень -->
+  <section class="task-card" id="task2" data-accent="2">
+    <div class="task-header">
+      <span class="task-num">Завдання 2. Методи профілактики захворювань</span>
+      <span class="task-type-tag">Підпис зображень</span>
+      <span class="task-status-badge" id="status2">Виконано: 0 / 4</span>
+    </div>
+    <p class="task-desc">Розглянь піктограми профілактичних заходів і перетягни правильний підпис із правої колонки під кожне зображення.</p>
+    <div class="img-label-layout">
+      <div class="img-cards-list" id="t2-targets"></div>
+      <div class="match-col" id="t2-sources"></div>
+    </div>
+  </section>
+
+  <!-- ЗАВДАННЯ 3: Формат 02 Пропущені слова (з варіантами) -->
+  <section class="task-card" id="task3" data-accent="3">
+    <div class="task-header">
+      <span class="task-num">Завдання 3. Захисні реакції та користь від хвороби</span>
+      <span class="task-type-tag">Пропущені слова з варіантами</span>
+      <span class="task-status-badge" id="status3">Виконано: 0 / 4</span>
+    </div>
+    <p class="task-desc">Перетягни правильні слова з банку фішок у порожні місця в тексті. Увага: у банку є три зайві слова!</p>
+    <div class="word-bank" id="t3-bank"></div>
+    <div class="cloze-text" id="t3-text">
+      Під час потрапляння вірусів чи бактерій організм запускає природні захисні реакції. Наприклад, підвищення температури тіла — це <span class="blank-drop" data-answer="гарячка"></span>, яка сповільнює розмноження збудників. Механічне очищення дихальних шляхів забезпечують <span class="blank-drop" data-answer="кашель і чхання"></span>. Після одужання в організмі формується <span class="blank-drop" data-answer="імунна пам'ять"></span>, а сама хвороба стає сигналом про перевтому та спонукає переглянути <span class="blank-drop" data-answer="спосіб життя"></span>.
+    </div>
+  </section>
+
+  <!-- ЗАВДАННЯ 4: Формат 09 Сортування у категорії -->
+  <section class="task-card" id="task4" data-accent="4">
+    <div class="task-header">
+      <span class="task-num">Завдання 4. Інфекційні та неінфекційні захворювання</span>
+      <span class="task-type-tag">Сортування у категорії</span>
+      <span class="task-status-badge" id="status4">Виконано: 0 / 6</span>
+    </div>
+    <p class="task-desc">Розподіли приклади хвороб і чинників між двома категоріями, перетягуючи картки у відповідні кошики.</p>
+    <div class="cat-pool" id="t4-pool"></div>
+    <div class="cat-buckets">
+      <div class="cat-bucket" data-category="infectious" id="t4-cat-infectious">
+        <div class="cat-bucket-title">🦠 Інфекційні захворювання (передаються від джерела збудника)</div>
+      </div>
+      <div class="cat-bucket" data-category="noninfectious" id="t4-cat-noninfectious">
+        <div class="cat-bucket-title">❤️‍🩹 Неінфекційні захворювання (не передаються від людини до людини)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЗАВДАННЯ 5: Формат 05 Встановлення послідовності -->
+  <section class="task-card" id="task5" data-accent="5">
+    <div class="task-header">
+      <span class="task-num">Завдання 5. Алгоритм дій під час гострої інфекційної хвороби</span>
+      <span class="task-type-tag">Встановлення послідовності</span>
+      <span class="task-status-badge" id="status5">Очікує перевірки</span>
+    </div>
+    <p class="task-desc">Перетягуй кольорові блоки вгору або вниз, щоб розташувати етапи правильної поведінки при перших симптомах застуди чи грипу по порядку (від 1-го до 5-го кроку), потім натисни кнопку перевірки.</p>
+    <div class="seq-list" id="t5-list"></div>
+    <button type="button" class="btn btn-amber" id="t5-check-btn">Перевірити послідовність</button>
+  </section>
+
+  <!-- ЗАВДАННЯ 6: Формат 10 Пошук помилки -->
+  <section class="task-card" id="task6" data-accent="6">
+    <div class="task-header">
+      <span class="task-num">Завдання 6. Критичне мислення про здоров'я</span>
+      <span class="task-type-tag">Пошук помилки</span>
+      <span class="task-status-badge" id="status6">Знайдено: 0 / 2</span>
+    </div>
+    <p class="task-desc">Уважно прочитай 5 тверджень про імунітет і профілактику. Знайди й натисни на <strong>два твердження, які містять фактичну помилку</strong> (міфи про здоров'я).</p>
+    <div class="error-cards" id="t6-options"></div>
+  </section>
+
+  <!-- ЗАВДАННЯ 7: Формат 03 Пропущені слова (без варіантів) -->
+  <section class="task-card" id="task7" data-accent="7">
+    <div class="task-header">
+      <span class="task-num">Завдання 7. Громадське здоров'я та профілактика</span>
+      <span class="task-type-tag">Пропущені слова (введення з клавіатури)</span>
+      <span class="task-status-badge" id="status7">Очікує перевірки</span>
+    </div>
+    <p class="task-desc">Впиши пропущені терміни у поля в тексті (зверни увагу на граматичну форму слова) та натисни кнопку «Перевірити».</p>
+    <div class="cloze-text" id="t7-text">
+      1. Здатність організму протистояти збудникам інфекційних хвороб та чужорідним речовинам називається <input type="text" class="open-cloze-input" id="t7-in1" placeholder="впиши слово...">.<br>
+      2. Наймасовіший і найефективніший спосіб створити специфічний захист від небезпечних інфекцій (кору, правця, дифтерії) — це <input type="text" class="open-cloze-input" id="t7-in2" placeholder="впиши слово...">.<br>
+      3. Система заходів на рівні держави та громади, спрямована на зміцнення здоров'я населення й запобігання хворобам, називається <input type="text" class="open-cloze-input" id="t7-in3" placeholder="два слова..."> здоров'ям.
+    </div>
+    <div style="margin-top: 14px;">
+      <button type="button" class="btn btn-primary" id="t7-check-btn">Перевірити відповіді</button>
+    </div>
+  </section>
+
+  <!-- Кнопка завершення тесту -->
+  <div class="actions-footer">
+    <button type="button" class="btn btn-success" id="finishBtn">🏁 Завершити й сформувати звіт</button>
+
+    <!-- 6. Фінальний звіт -->
+    <div class="report-wrapper" id="reportWrapper">
+      <div class="report-card" id="reportCaptureArea">
+        <div class="report-header">
+          <h2 class="report-title">📊 Результати виконання робочого аркуша</h2>
+          <span class="report-level-badge" id="repLevelBadge">Рівень</span>
+        </div>
+        <div class="report-meta">
+          <div><strong>Учень / учениця:</strong> <span id="repStudentName">—</span></div>
+          <div><strong>Дата виконання:</strong> <span id="repDate">—</span></div>
+          <div style="grid-column: 1 / -1;"><strong>Тема:</strong> Профілактика захворювань. Захисні реакції організму. Імунітет. Профілактика неінфекційних захворювань. Громадське здоров’я.</div>
+        </div>
+        <div class="report-score-box">
+          <div>
+            <div class="score-num" id="repScoreVal">0 з 27</div>
+            <div class="score-label">Підсумковий бал (перша спроба)</div>
+          </div>
+          <div>
+            <div class="score-num" id="repPercentVal">0%</div>
+            <div class="score-label">Успішність</div>
+          </div>
+          <div>
+            <div class="score-num" id="repErrorsVal">0</div>
+            <div class="score-label">Загальна кількість помилок</div>
+          </div>
+        </div>
+        <h3 style="margin: 0 0 10px; font-size: 1rem; color: #334155;">Деталізація за завданнями:</h3>
+        <ul class="report-breakdown" id="repBreakdownList"></ul>
+      </div>
+
+      <div class="report-btns">
+        <button type="button" class="btn btn-primary" id="downloadPngBtn">🖼️ Скачати звіт (PNG)</button>
+        <button type="button" class="btn btn-secondary" id="downloadHtmlBtn">💾 Скачати файл HTML</button>
+      </div>
+    </div>
+
+    <!-- 7. Кнопка "Скачати файл HTML" під усім вмістом сторінки -->
+    <div style="margin-top: 12px;">
+      <button type="button" class="btn btn-secondary" id="downloadHtmlBottomBtn">⬇️ Скачати файл HTML</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // ==========================================
+  // СТАН ТЕСТУ (ЗБЕРІГАЄТЬСЯ ЛИШЕ В JS-СЕСІЇ)
+  // ==========================================
+  const state = {
+    tasks: {
+      1: { name: "Завдання 1 (Встановлення відповідності)", total: 5, completed: 0, errors: 0, firstTryCorrect: 0, pairAttempts: {}, done: false },
+      2: { name: "Завдання 2 (Підпис зображень)", total: 4, completed: 0, errors: 0, firstTryCorrect: 0, slotAttempts: {}, done: false },
+      3: { name: "Завдання 3 (Пропущені слова з варіантами)", total: 4, completed: 0, errors: 0, firstTryCorrect: 0, blankAttempts: {}, done: false },
+      4: { name: "Завдання 4 (Сортування у категорії)", total: 6, completed: 0, errors: 0, firstTryCorrect: 0, itemAttempts: {}, done: false },
+      5: { name: "Завдання 5 (Встановлення послідовності)", total: 5, completed: 0, errors: 0, firstTryCorrect: 0, checkedOnce: false, done: false },
+      6: { name: "Завдання 6 (Пошук помилки)", total: 2, completed: 0, errors: 0, firstTryCorrect: 0, clickedIds: {}, done: false },
+      7: { name: "Завдання 7 (Пропущені слова без варіантів)", total: 3, completed: 0, errors: 0, firstTryCorrect: 0, fieldChecked: {}, done: false }
+    },
+    reportGenerated: false
+  };
+
+  function updateGlobalProgress() {
+    let doneCount = 0;
+    const totalTasks = 7;
+    for (let i = 1; i <= totalTasks; i++) {
+      if (state.tasks[i].done) doneCount++;
+    }
+    document.getElementById("progressText").textContent = `Виконано ${doneCount} з ${totalTasks} завдань`;
+    document.getElementById("progressBarFill").style.width = `${Math.round((doneCount / totalTasks) * 100)}%`;
+  }
+
+  function triggerWrongFeedback(el, keepRedInTest = false) {
+    el.classList.remove("shake", "state-wrong");
+    void el.offsetWidth;
+    el.classList.add("shake", "state-wrong");
+    setTimeout(() => {
+      el.classList.remove("shake");
+      if (!keepRedInTest) {
+        el.classList.remove("state-wrong");
+      }
+    }, 1000);
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  // ==========================================
+  // УНІВЕРСАЛЬНИЙ DRAG & DROP (МИША + TOUCH)
+  // ==========================================
+  let activeDragData = null;
+  let touchGhost = null;
+  let currentDropTarget = null;
+
+  function makeDraggable(el, payload, onDragStartCb, onDragEndCb) {
+    el.setAttribute("draggable", "true");
+
+    el.addEventListener("dragstart", (e) => {
+      if (el.dataset.locked === "true") {
+        e.preventDefault();
+        return;
+      }
+      activeDragData = { el, payload };
+      el.classList.add("dragging-source");
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", JSON.stringify(payload));
+      if (onDragStartCb) onDragStartCb(el);
+    });
+
+    el.addEventListener("dragend", () => {
+      el.classList.remove("dragging-source");
+      document.querySelectorAll(".drag-over").forEach(z => z.classList.remove("drag-over"));
+      activeDragData = null;
+      if (onDragEndCb) onDragEndCb(el);
+    });
+
+    // Touch events
+    el.addEventListener("touchstart", (e) => {
+      if (el.dataset.locked === "true") return;
+      const touch = e.touches[0];
+      activeDragData = { el, payload };
+      el.classList.add("dragging-source");
+
+      touchGhost = el.cloneNode(true);
+      touchGhost.classList.add("touch-ghost");
+      touchGhost.style.width = `${el.offsetWidth}px`;
+      touchGhost.style.left = `${touch.clientX}px`;
+      touchGhost.style.top = `${touch.clientY}px`;
+      document.body.appendChild(touchGhost);
+    }, { passive: true });
+
+    el.addEventListener("touchmove", (e) => {
+      if (!activeDragData || activeDragData.el !== el) return;
+      e.preventDefault();
+      const touch = e.touches[0];
+      if (touchGhost) {
+        touchGhost.style.left = `${touch.clientX}px`;
+        touchGhost.style.top = `${touch.clientY}px`;
+      }
+      const elemBelow = document.elementFromPoint(touch.clientX, touch.clientY);
+      const dropZone = elemBelow ? elemBelow.closest("[data-dropzone]") : null;
+
+      if (currentDropTarget && currentDropTarget !== dropZone) {
+        currentDropTarget.classList.remove("drag-over");
+      }
+      if (dropZone && dropZone.dataset.dropzone === payload.zoneType) {
+        dropZone.classList.add("drag-over");
+        currentDropTarget = dropZone;
+      } else {
+        currentDropTarget = null;
+      }
+    }, { passive: false });
+
+    el.addEventListener("touchend", () => {
+      if (!activeDragData || activeDragData.el !== el) return;
+      if (touchGhost) {
+        touchGhost.remove();
+        touchGhost = null;
+      }
+      el.classList.remove("dragging-source");
+      if (currentDropTarget) {
+        currentDropTarget.classList.remove("drag-over");
+        if (currentDropTarget._onDropHandler) {
+          currentDropTarget._onDropHandler(activeDragData.payload, activeDragData.el);
+        }
+        currentDropTarget = null;
+      }
+      activeDragData = null;
+    });
+  }
+
+  function makeDropZone(zoneEl, zoneType, onDropHandler) {
+    zoneEl.dataset.dropzone = zoneType;
+    zoneEl._onDropHandler = onDropHandler;
+
+    zoneEl.addEventListener("dragover", (e) => {
+      if (activeDragData && activeDragData.payload.zoneType === zoneType) {
+        e.preventDefault();
+        zoneEl.classList.add("drag-over");
+      }
+    });
+
+    zoneEl.addEventListener("dragleave", () => {
+      zoneEl.classList.remove("drag-over");
+    });
+
+    zoneEl.addEventListener("drop", (e) => {
+      e.preventDefault();
+      zoneEl.classList.remove("drag-over");
+      if (activeDragData && activeDragData.payload.zoneType === zoneType) {
+        onDropHandler(activeDragData.payload, activeDragData.el);
+      }
+    });
+  }
+
+  // ==========================================
+  // ЗАВДАННЯ 1: ВСТАНОВЛЕННЯ ВІДПОВІДНОСТІ
+  // ==========================================
+  const t1Data = [
+    { id: "m1", term: "Імунітет", def: "Здатність організму розпізнавати та знешкоджувати чужорідні тіла й збудників хвороб" },
+    { id: "m2", term: "Профілактика", def: "Комплекс заходів, спрямованих на запобігання виникненню та поширенню захворювань" },
+    { id: "m3", term: "Неінфекційні хвороби", def: "Тривалі порушення здоров'я (серцево-судинні, діабет), що не передаються від людини до людини" },
+    { id: "m4", term: "Захисна реакція", def: "Відповідь організму на подразник або інфекцію (наприклад, запалення, гарячка, сльозотеча)" },
+    { id: "m5", term: "Громадське здоров'я", def: "Наука та практика запобігання хворобам і подовження життя через організовані зусилля суспільства" }
+  ];
+
+  function initTask1() {
+    const srcContainer = document.getElementById("t1-sources");
+    const tgtContainer = document.getElementById("t1-targets");
+
+    t1Data.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "drag-item";
+      div.textContent = item.term;
+      div.dataset.id = item.id;
+      makeDraggable(div, { zoneType: "t1", id: item.id, text: item.term });
+      srcContainer.appendChild(div);
+    });
+
+    shuffleArray(t1Data).forEach(item => {
+      const row = document.createElement("div");
+      row.className = "drop-zone-row";
+      row.dataset.targetId = item.id;
+      row.innerHTML = `<div class="matched-slot"></div><div>${item.def}</div>`;
+
+      makeDropZone(row, "t1", (payload, dragEl) => {
+        if (row.dataset.solved === "true") return;
+        const targetId = row.dataset.targetId;
+        const tState = state.tasks[1];
+
+        if (payload.id === targetId) {
+          row.dataset.solved = "true";
+          row.classList.add("state-correct");
+          row.querySelector(".matched-slot").innerHTML = `<span class="matched-pill">✓ ${payload.text}</span>`;
+          dragEl.dataset.locked = "true";
+          dragEl.classList.add("locked", "state-correct");
+
+          if (!tState.pairAttempts[targetId]) {
+            tState.firstTryCorrect++;
+          }
+          tState.completed++;
+          document.getElementById("status1").textContent = `Виконано: ${tState.completed} / ${tState.total}`;
+          if (tState.completed === tState.total) {
+            tState.done = true;
+            document.getElementById("status1").classList.add("done");
+            updateGlobalProgress();
+          }
+        } else {
+          if (!tState.pairAttempts[targetId]) {
+            tState.pairAttempts[targetId] = true;
+            tState.errors++;
+          }
+          triggerWrongFeedback(row, false);
+          triggerWrongFeedback(dragEl, false);
+        }
+      });
+
+      tgtContainer.appendChild(row);
+    });
+  }
+
+  // ==========================================
+  // ЗАВДАННЯ 2: ПІДПИС ЗОБРАЖЕНЬ
+  // ==========================================
+  const t2Data = [
+    {
+      id: "img1",
+      label: "Вакцинація (щеплення)",
+      svg: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="26" y="14" width="12" height="30" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+        <line x1="32" y1="4" x2="32" y2="14" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/>
+        <line x1="24" y1="4" x2="40" y2="4" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="44" x2="32" y2="58" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+        <line x1="26" y1="24" x2="32" y2="24" stroke="#ffffff" stroke-width="2.5"/>
+        <line x1="26" y1="32" x2="32" y2="32" stroke="#ffffff" stroke-width="2.5"/>
+      </svg>`
+    },
+    {
+      id: "img2",
+      label: "Гігієна та миття рук",
+      svg: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 10C32 10 18 26 18 38C18 45.7 24.3 52 32 52C39.7 52 46 45.7 46 38C46 26 32 10 32 10Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="3"/>
+        <circle cx="27" cy="36" r="3" fill="#ffffff"/>
+        <circle cx="44" cy="18" r="4" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+        <circle cx="51" cy="26" r="2.5" fill="#fde047" stroke="#eab308" stroke-width="1.5"/>
+      </svg>`
+    },
+    {
+      id: "img3",
+      label: "Збалансоване харчування",
+      svg: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="34" r="22" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+        <circle cx="25" cy="34" r="7" fill="#ef4444"/>
+        <path d="M25 27C25 23 29 21 31 22" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M36 40L44 26L47 28L39 42Z" fill="#f97316"/>
+        <path d="M44 26L46 22" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      id: "img4",
+      label: "Регулярна рухова активність",
+      svg: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="38" cy="14" r="6" fill="#f59e0b"/>
+        <path d="M24 28L35 24L45 31M35 24L30 39L20 48M30 39L41 46L44 56" stroke="#0284c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`
+    }
+  ];
+
+  function initTask2() {
+    const targetsEl = document.getElementById("t2-targets");
+    const sourcesEl = document.getElementById("t2-sources");
+
+    t2Data.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "img-card-item";
+      card.innerHTML = `
+        <div class="svg-box">${item.svg}</div>
+        <div class="img-drop-slot" data-target-id="${item.id}">Перетягни підпис сюди</div>
+      `;
+      const slot = card.querySelector(".img-drop-slot");
+
+      makeDropZone(slot, "t2", (payload, dragEl) => {
+        if (slot.dataset.solved === "true") return;
+        const targetId = slot.dataset.targetId;
+        const tState = state.tasks[2];
+
+        if (payload.id === targetId) {
+          slot.dataset.solved = "true";
+          slot.textContent = `✓ ${payload.text}`;
+          slot.classList.add("state-correct");
+          dragEl.dataset.locked = "true";
+          dragEl.classList.add("locked", "state-correct");
+
+          if (!tState.slotAttempts[targetId]) {
+            tState.firstTryCorrect++;
+          }
+          tState.completed++;
+          document.getElementById("status2").textContent = `Виконано: ${tState.completed} / ${tState.total}`;
+          if (tState.completed === tState.total) {
+            tState.done = true;
+            document.getElementById("status2").classList.add("done");
+            updateGlobalProgress();
+          }
+        } else {
+          if (!tState.slotAttempts[targetId]) {
+            tState.slotAttempts[targetId] = true;
+            tState.errors++;
+          }
+          triggerWrongFeedback(slot, false);
+          triggerWrongFeedback(dragEl, false);
+        }
+      });
+
+      targetsEl.appendChild(card);
+    });
+
+    shuffleArray(t2Data).forEach(item => {
+      const div = document.createElement("div");
+      div.className = "drag-item";
+      div.textContent = item.label;
+      makeDraggable(div, { zoneType: "t2", id: item.id, text: item.label });
+      sourcesEl.appendChild(div);
+    });
+  }
+
+  // ==========================================
+  // ЗАВДАННЯ 3: ПРОПУЩЕНІ СЛОВА (З ВАРІАНТАМИ)
+  // ==========================================
+  const t3Chips = [
+    "гарячка",
+    "кашель і чхання",
+    "імунна пам'ять",
+    "спосіб життя",
+    "гіподинамія",
+    "самолікування",
+    "переохолодження"
+  ];
+
+  function initTask3() {
+    const bankEl = document.getElementById("t3-bank");
+    shuffleArray(t3Chips).forEach(word => {
+      const chip = document.createElement("div");
+      chip.className = "bank-chip";
+      chip.textContent = word;
+      makeDraggable(chip, { zoneType: "t3", word });
+      bankEl.appendChild(chip);
+    });
+
+    const blanks = document.querySelectorAll("#t3-text .blank-drop");
+    blanks.forEach((blank, idx) => {
+      blank.dataset.idx = idx;
+      makeDropZone(blank, "t3", (payload, dragEl) => {
+        if (blank.dataset.solved === "true") return;
+        const expected = blank.dataset.answer;
+        const tState = state.tasks[3];
+
+        if (payload.word === expected) {
+          blank.dataset.solved = "true";
+          blank.textContent = payload.word;
+          blank.classList.add("state-correct");
+          dragEl.dataset.locked = "true";
+          dragEl.classList.add("used");
+
+          if (!tState.blankAttempts[idx]) {
+            tState.firstTryCorrect++;
+          }
+          tState.completed++;
+          document.getElementById("status3").textContent = `Виконано: ${tState.completed} / ${tState.total}`;
+          if (tState.completed === tState.total) {
+            tState.done = true;
+            document.getElementById("status3").classList.add("done");
+            updateGlobalProgress();
+          }
+        } else {
+          if (!tState.blankAttempts[idx]) {
+            tState.blankAttempts[idx] = true;
+            tState.errors++;
+          }
+          triggerWrongFeedback(blank, false);
+          triggerWrongFeedback(dragEl, false);
+        }
+      });
+    });
+  }
+
+  // ==========================================
+  // ЗАВДАННЯ 4: СОРТУВАННЯ У КАТЕГОРІЇ
+  // ==========================================
+  const t4Items = [
+    { id: "c1", text: "Грип та ГРВІ", cat: "infectious" },
+    { id: "c2", text: "Цукровий діабет II типу", cat: "noninfectious" },
+    { id: "c3", text: "Кір та вітряна віспа", cat: "infectious" },
+    { id: "c4", text: "Гіпертонія (підвищений тиск)", cat: "noninfectious" },
+    { id: "c5", text: "Сальмонельоз", cat: "infectious" },
+    { id: "c6", text: "Ожиріння через гіподинамію", cat: "noninfectious" }
+  ];
+
+  function initTask4() {
+    const poolEl = document.getElementById("t4-pool");
+    shuffleArray(t4Items).forEach(item => {
+      const chip = document.createElement("div");
+      chip.className = "cat-chip";
+      chip.textContent = item.text;
+      makeDraggable(chip, { zoneType: "t4", id: item.id, text: item.text, cat: item.cat });
+      poolEl.appendChild(chip);
+    });
+
+    document.querySelectorAll("#task4 .cat-bucket").forEach(bucket => {
+      makeDropZone(bucket, "t4", (payload, dragEl) => {
+        if (dragEl.dataset.locked === "true") return;
+        const targetCat = bucket.dataset.category;
+        const tState = state.tasks[4];
+
+        if (payload.cat === targetCat) {
+          dragEl.dataset.locked = "true";
+          dragEl.classList.add("used");
+
+          const placed = document.createElement("div");
+          placed.className = "cat-placed-item";
+          placed.textContent = `✓ ${payload.text}`;
+          bucket.appendChild(placed);
+
+          if (!tState.itemAttempts[payload.id]) {
+            tState.firstTryCorrect++;
+          }
+          tState.completed++;
+          document.getElementById("status4").textContent = `Виконано: ${tState.completed} / ${tState.total}`;
+          if (tState.completed === tState.total) {
+            tState.done = true;
+            document.getElementById("status4").classList.add("done");
+            updateGlobalProgress();
+          }
+        } else {
+          if (!tState.itemAttempts[payload.id]) {
+            tState.itemAttempts[payload.id] = true;
+            tState.errors++;
+          }
+          triggerWrongFeedback(bucket, false);
+          triggerWrongFeedback(dragEl, false);
+        }
+      });
+    });
+  }
+
+  // ==========================================
+  // ЗАВДАННЯ 5: ВСТАНОВЛЕННЯ ПОСЛІДОВНОСТІ
+  // ==========================================
+  const t5Steps = [
+    { order: 1, color: 0, text: "Залишитися вдома, щоб не заражати однокласників та оточуючих" },
+    { order: 2, color: 1, text: "Повідомити батьків (дорослих) про погіршення самопочуття та виміряти температуру" },
+    { order: 3, color: 2, text: "Звернутися за консультацією до сімейного лікаря та не займатися самолікуванням" },
+    { order: 4, color: 3, text: "Дотримуватися постільного режиму, пити достатньо теплої рідини та провітрювати кімнату" },
+    { order: 5, color: 4, text: "Повертатися до навчання та фізичних навантажень лише після повного одужання" }
+  ];
+
+  function initTask5() {
+    const listEl = document.getElementById("t5-list");
+    // Гарантуємо перемішаний порядок
+    let shuffled = shuffleArray(t5Steps);
+    if (shuffled.every((item, idx) => item.order === idx + 1)) {
+      shuffled.reverse();
+    }
+
+    let draggedSeqItem = null;
+
+    shuffled.forEach(step => {
+      const div = document.createElement("div");
+      div.className = "seq-item";
+      div.dataset.order = step.order;
+      div.dataset.color = step.color;
+      div.setAttribute("draggable", "true");
+      div.innerHTML = `<span>${step.text}</span><span class="seq-handle">☰</span>`;
+
+      // Mouse drag reorder
+      div.addEventListener("dragstart", () => {
+        if (state.tasks[5].done) return;
+        draggedSeqItem = div;
+        div.style.opacity = "0.5";
+      });
+
+      div.addEventListener("dragend", () => {
+        div.style.opacity = "1";
+        draggedSeqItem = null;
+      });
+
+      div.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        if (!draggedSeqItem || draggedSeqItem === div || state.tasks[5].done) return;
+        const rect = div.getBoundingClientRect();
+        const midY = rect.top + rect.height / 2;
+        if (e.clientY < midY) {
+          listEl.insertBefore(draggedSeqItem, div);
+        } else {
+          listEl.insertBefore(draggedSeqItem, div.nextSibling);
+        }
+      });
+
+      // Touch drag reorder
+      div.addEventListener("touchstart", () => {
+        if (state.tasks[5].done) return;
+        draggedSeqItem = div;
+        div.style.opacity = "0.65";
+      }, { passive: true });
+
+      div.addEventListener("touchmove", (e) => {
+        if (!draggedSeqItem || state.tasks[5].done) return;
+        e.preventDefault();
+        const touch = e.touches[0];
+        const target = document.elementFromPoint(touch.clientX, touch.clientY)?.closest(".seq-item");
+        if (target && target !== draggedSeqItem && target.parentElement === listEl) {
+          const rect = target.getBoundingClientRect();
+          const midY = rect.top + rect.height / 2;
+          if (touch.clientY < midY) {
+            listEl.insertBefore(draggedSeqItem, target);
+          } else {
+            listEl.insertBefore(draggedSeqItem, target.nextSibling);
+          }
+        }
+      }, { passive: false });
+
+      div.addEventListener("touchend", () => {
+        if (draggedSeqItem) {
+          draggedSeqItem.style.opacity = "1";
+          draggedSeqItem = null;
+        }
+      });
+
+      listEl.appendChild(div);
+    });
+
+    document.getElementById("t5-check-btn").addEventListener("click", () => {
+      const tState = state.tasks[5];
+      if (tState.done) return;
+
+      const currentItems = Array.from(listEl.querySelectorAll(".seq-item"));
+      let allCorrect = true;
+      let correctPositionsCount = 0;
+
+      currentItems.forEach((item, idx) => {
+        if (Number(item.dataset.order) === idx + 1) {
+          correctPositionsCount++;
+        } else {
+          allCorrect = false;
+        }
+      });
+
+      if (!tState.checkedOnce) {
+        tState.checkedOnce = true;
+        tState.firstTryCorrect = correctPositionsCount;
+      }
+
+      if (allCorrect) {
+        tState.done = true;
+        tState.completed = tState.total;
+        currentItems.forEach(item => {
+          item.classList.add("state-correct");
+          item.setAttribute("draggable", "false");
+        });
+        document.getElementById("t5-check-btn").disabled = true;
+        document.getElementById("status5").textContent = "Виконано правильно!";
+        document.getElementById("status5").classList.add("done");
+        updateGlobalProgress();
+      } else {
+        tState.errors++;
+        currentItems.forEach((item, idx) => {
+          if (Number(item.dataset.order) !== idx + 1) {
+            triggerWrongFeedback(item, false);
+          }
+        });
+      }
+    });
+  }
+
+  // ==========================================
+  // ЗАВДАННЯ 6: ПОШУК ПОМИЛКИ
+  // ==========================================
+  const t6Statements = [
+    { id: "e1", text: "Неінфекційні захворювання часто розвиваються через куріння, нездорове харчування та брак руху.", isError: false },
+    { id: "e2", text: "Антибіотики ефективно знищують віруси, тому їх варто приймати при першому ж нежитю для профілактики.", isError: true },
+    { id: "e3", text: "Легка хвороба тренує імунну систему та вчить організм швидше розпізнавати збудників у майбутньому.", isError: false },
+    { id: "e4", text: "Щеплення роблять лише в ранньому дитинстві, а підліткам і дорослим ревакцинація вже не потрібна.", isError: true },
+    { id: "e5", text: "Повноцінний сон і помірне загартовування зміцнюють неспецифічний захист організму.", isError: false }
+  ];
+
+  function initTask6() {
+    const container = document.getElementById("t6-options");
+    t6Statements.forEach(st => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "error-option-btn";
+      btn.textContent = st.text;
+
+      btn.addEventListener("click", () => {
+        const tState = state.tasks[6];
+        if (btn.disabled || tState.done) return;
+
+        if (st.isError) {
+          btn.disabled = true;
+          btn.classList.add("state-correct");
+          btn.textContent = `✓ Помилку знайдено: ${st.text}`;
+          if (!tState.clickedIds[st.id]) {
+            tState.clickedIds[st.id] = true;
+            tState.firstTryCorrect++;
+          }
+          tState.completed++;
+          document.getElementById("status6").textContent = `Знайдено: ${tState.completed} / ${tState.total}`;
+          if (tState.completed === tState.total) {
+            tState.done = true;
+            document.getElementById("status6").classList.add("done");
+            container.querySelectorAll("button").forEach(b => b.disabled = true);
+            updateGlobalProgress();
+          }
+        } else {
+          if (!tState.clickedIds[st.id]) {
+            tState.clickedIds[st.id] = true;
+            tState.errors++;
+          }
+          triggerWrongFeedback(btn, false);
+        }
+      });
+
+      container.appendChild(btn);
+    });
+  }
+
+  // ==========================================
+  // ЗАВДАННЯ 7: ПРОПУЩЕНІ СЛОВА (БЕЗ ВАРІАНТІВ)
+  // ==========================================
+  function initTask7() {
+    const fields = [
+      { id: "t7-in1", valid: ["імунітет", "імунітетом"] },
+      { id: "t7-in2", valid: ["вакцинація", "щеплення", "імунізація"] },
+      { id: "t7-in3", valid: ["громадським", "громадське"] }
+    ];
+
+    document.getElementById("t7-check-btn").addEventListener("click", () => {
+      const tState = state.tasks[7];
+      if (tState.done) return;
+
+      let allOk = true;
+      let solvedNow = 0;
+
+      fields.forEach((f, idx) => {
+        const input = document.getElementById(f.id);
+        if (input.readOnly) {
+          solvedNow++;
+          return;
+        }
+        const val = input.value.trim().toLowerCase().replace(/\s+/g, " ");
+        const isMatch = f.valid.includes(val);
+
+        if (isMatch) {
+          input.readOnly = true;
+          input.classList.remove("state-wrong");
+          input.classList.add("state-correct");
+          if (!tState.fieldChecked[idx]) {
+            tState.fieldChecked[idx] = true;
+            tState.firstTryCorrect++;
+          }
+          solvedNow++;
+        } else {
+          allOk = false;
+          if (!tState.fieldChecked[idx]) {
+            tState.fieldChecked[idx] = true;
+            tState.errors++;
+          } else {
+            tState.errors++;
+          }
+          // У режимі тесту поле лишається з введеним текстом і підсвіткою
+          triggerWrongFeedback(input, true);
+        }
+      });
+
+      tState.completed = solvedNow;
+      if (allOk) {
+        tState.done = true;
+        document.getElementById("t7-check-btn").disabled = true;
+        document.getElementById("status7").textContent = "Виконано: 3 / 3";
+        document.getElementById("status7").classList.add("done");
+        updateGlobalProgress();
+      } else {
+        document.getElementById("status7").textContent = `Виконано: ${solvedNow} / 3`;
+      }
+    });
+  }
+
+  // ==========================================
+  // ФІНАЛЬНИЙ ЗВІТ ТА ЕКСПОРТ
+  // ==========================================
+  function generateReport() {
+    const firstNameInput = document.getElementById("studentFirstName");
+    const lastNameInput = document.getElementById("studentLastName");
+    const firstName = firstNameInput.value.trim();
+    const lastName = lastNameInput.value.trim();
+    const regCard = document.getElementById("regCard");
+    const regErr = document.getElementById("regErrorMsg");
+
+    if (!firstName || !lastName) {
+      regErr.style.display = "block";
+      regCard.classList.add("warning-flash");
+      regCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!firstName) firstNameInput.focus();
+      else lastNameInput.focus();
+      return;
+    }
+
+    regErr.style.display = "none";
+    regCard.classList.remove("warning-flash");
+
+    // Підрахунок балів та помилок (за першою спробою)
+    let totalMax = 0;
+    let totalEarned = 0;
+    let totalErrors = 0;
+    const breakdownList = document.getElementById("repBreakdownList");
+    breakdownList.innerHTML = "";
+
+    for (let i = 1; i <= 7; i++) {
+      const t = state.tasks[i];
+      totalMax += t.total;
+      totalEarned += t.firstTryCorrect;
+      totalErrors += t.errors;
+
+      const errWord = t.errors === 1 ? "помилка" : (t.errors >= 2 && t.errors <= 4 ? "помилки" : "помилок");
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${t.name}</span><strong>Бал: ${t.firstTryCorrect}/${t.total} • ${t.errors} ${errWord}</strong>`;
+      breakdownList.appendChild(li);
+    }
+
+    const percent = Math.round((totalEarned / totalMax) * 100);
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString("uk-UA", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+    document.getElementById("repStudentName").textContent = `${firstName} ${lastName}`;
+    document.getElementById("repDate").textContent = formattedDate;
+    document.getElementById("repScoreVal").textContent = `${totalEarned} з ${totalMax} балів`;
+    document.getElementById("repPercentVal").textContent = `${percent}%`;
+    document.getElementById("repErrorsVal").textContent = `${totalErrors}`;
+
+    const badge = document.getElementById("repLevelBadge");
+    badge.className = "report-level-badge";
+    if (percent >= 80) {
+      badge.textContent = "🌟 Відмінно";
+      badge.classList.add("level-high");
+    } else if (percent >= 55) {
+      badge.textContent = "👍 Добре";
+      badge.classList.add("level-mid");
+    } else {
+      badge.textContent = "📖 Варто повторити тему";
+      badge.classList.add("level-low");
+    }
+
+    const reportWrapper = document.getElementById("reportWrapper");
+    reportWrapper.style.display = "block";
+    state.reportGenerated = true;
+    reportWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function downloadReportAsPng() {
+    const captureArea = document.getElementById("reportCaptureArea");
+    if (typeof html2canvas === "undefined") {
+      alert("Бібліотека створення зображень ще завантажується або недоступна офлайн. Скористайся кнопкою «Скачати файл HTML».");
+      return;
+    }
+    html2canvas(captureArea, { scale: 2, backgroundColor: "#ffffff" }).then(canvas => {
+      const link = document.createElement("a");
+      const fName = document.getElementById("studentLastName").value.trim() || "Uchen";
+      link.download = `Zvit_Profilaktyka_7klas_${fName}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  }
+
+  function downloadCurrentHtml() {
+    // Синхронізуємо введені значення у атрибути DOM перед збереженням HTML
+    document.querySelectorAll("input[type='text']").forEach(inp => {
+      inp.setAttribute("value", inp.value);
+    });
+    const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Robochnyi_arkush_Profilaktyka_7klas.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // Ініціалізація всіх завдань
+  initTask1();
+  initTask2();
+  initTask3();
+  initTask4();
+  initTask5();
+  initTask6();
+  initTask7();
+
+  document.getElementById("finishBtn").addEventListener("click", generateReport);
+  document.getElementById("downloadPngBtn").addEventListener("click", downloadReportAsPng);
+  document.getElementById("downloadHtmlBtn").addEventListener("click", downloadCurrentHtml);
+  document.getElementById("downloadHtmlBottomBtn").addEventListener("click", downloadCurrentHtml);
+})();
+</script>
+</body>
+</html>
